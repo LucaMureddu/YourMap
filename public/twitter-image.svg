@@ -1,0 +1,9 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100%" height="100%" fill="#F3F4F6" />
+  <text x="50%" y="45%" dominant-baseline="middle" text-anchor="middle" font-size="60" font-family="Arial, sans-serif" font-weight="bold" fill="#111827">
+    LoveMap
+  </text>
+  <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-size="30" font-family="Arial, sans-serif" fill="#374151">
+    Mappa i vostri ricordi
+  </text>
+</svg>

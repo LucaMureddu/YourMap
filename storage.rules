@@ -1,0 +1,22 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Definisce il percorso per le immagini dei ricordi.
+    // {userId} deve corrispondere all'UID dell'utente che sta caricando.
+    // {fileId} è il nome del file.
+    match /memories/{userId}/{fileId} {
+
+      // PERMESSI DI SCRITTURA (Create, Update)
+      allow write: if request.auth != null && // 1. L'utente deve essere loggato
+                      request.auth.uid == userId && // 2. Deve scrivere solo nella sua cartella
+                      request.resource.size < 5 * 1024 * 1024 && // 4. Meno di 5MB
+                      request.resource.contentType.matches('image/.*'); // 3. Deve essere un'immagine
+
+      // PERMESSI DI LETTURA (Read)
+      // Chiunque sia loggato (per ora) può leggere le immagini.
+      // In futuro, potremmo restringerlo solo agli utenti che hanno accesso alla mappa.
+      allow read: if request.auth != null;
+    }
+  }
+}
